@@ -1,0 +1,16 @@
+route:
+  receiver: registro
+  group_by: [alertname, entorno]
+  group_wait: 10s
+  repeat_interval: 1h
+  routes:
+    - matchers: [alertname="ApiCaida"]
+      receiver: reparar
+
+receivers:
+  - name: registro
+    webhook_configs:
+      - url: http://host.docker.internal:9000/hooks/registrar
+  - name: reparar
+    webhook_configs:
+      - url: http://host.docker.internal:9000/hooks/reparar

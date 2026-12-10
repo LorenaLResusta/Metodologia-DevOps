@@ -1,0 +1,75 @@
+# .github/workflows/entornos.yml · Crea o actualiza los entornos de MiTienda con OpenTofu
+# Se ejecuta en el ejecutor autoalojado de ctl. NUNCA se dispara con pull_request.
+name: entornos
+on:
+  push:
+    branches: [main]
+    paths: ["infra/**", "db/**"]
+  workflow_dispatch:
+    inputs:
+      version_app:
+        description: "Etiqueta de las imágenes (hash corto del commit)"
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: entornos          # nunca dos despliegues a la vez
+  cancel-in-progress: false
+env:
+  VERSION_APP: ${{ inputs.version_app || vars.VERSION_APP }}
+  TF_VAR_registro: ghcr.io/${{ github.repository_owner }}
+  TF_IN_AUTOMATION: "1"
+jobs:
+  validar:
+    runs-on: [self-hosted, laboratorio]
+    env:
+      TF_VAR_clave_estado: solo-para-validar-sin-estado   # validate no lee el estado
+    steps:
+      - uses: actions/checkout@v5
+      - run: tofu -chdir=infra fmt -check -recursive
+      - run: tofu -chdir=infra init -backend=false && tofu -chdir=infra validate
+      - run: trivy config --severity HIGH,CRITICAL --exit-code 1 infra/
+
+  revision:
+    needs: validar
+    runs-on: [self-hosted, laboratorio]
+    environment:
+      name: revision
+      url: http://rev:8080
+    env:
+      PG_CONN_STR: ${{ secrets.PG_CONN_STR }}
+      TF_VAR_clave_estado: ${{ secrets.CLAVE_ESTADO }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Inicializar
+        run: tofu -chdir=infra init -reconfigure -backend-config=entornos/revision.tfbackend
+      - name: Plan
+        run: tofu -chdir=infra plan -var-file=entornos/revision.tfvars -var "version_app=${VERSION_APP,,}" -out=plan.bin
+      - name: Aplicar
+        run: tofu -chdir=infra apply plan.bin
+      - name: Verificar
+        run: |
+          sleep 5
+          curl -fsS http://rev:8080/api/salud | tee salud.json
+          grep -q '"db":"ok"' salud.json && grep -q '"cache":"ok"' salud.json
+      - name: Sin deriva
+        run: tofu -chdir=infra plan -detailed-exitcode -var-file=entornos/revision.tfvars -var "version_app=${VERSION_APP,,}"
+
+  produccion:
+    needs: revision
+    runs-on: [self-hosted, laboratorio]
+    environment:
+      name: produccion           # espera la aprobación del equipo de plataforma
+      url: http://prod:8080
+    env:
+      PG_CONN_STR: ${{ secrets.PG_CONN_STR }}
+      TF_VAR_clave_estado: ${{ secrets.CLAVE_ESTADO }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: tofu -chdir=infra init -reconfigure -backend-config=entornos/produccion.tfbackend
+      - run: tofu -chdir=infra plan -var-file=entornos/produccion.tfvars -var "version_app=${VERSION_APP,,}" -out=plan.bin
+      - run: tofu -chdir=infra apply plan.bin
+      - name: Verificar
+        run: |
+          sleep 5
+          curl -fsS http://prod:8080/api/salud | grep -q '"db":"ok"'

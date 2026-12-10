@@ -1,0 +1,9 @@
+# Prepara los servidores Docker de MiTienda. Idempotente: se puede ejecutar siempre.
+# Uso: ansible-playbook servidores.yml [--check --diff] [--limit rev]
+- name: Configuración base y Docker
+  hosts: servidores_docker
+  become: true
+  roles:
+    - base
+    - docker
+    - exportadores

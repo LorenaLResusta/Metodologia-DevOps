@@ -1,0 +1,70 @@
+# Resultados de Aprendizaje (RA) y Criterios de Evaluación (CE)
+# Módulo 5165 · Metodología DevOps: preparación de entornos de despliegue (60 h, 7 ECTS)
+# Curso de especialización en Despliegue de productos software en contenedores
+# Real Decreto 144/2026, de 25 de febrero (BOE núm. 53, de 28 de febrero de 2026), anexo I.
+#
+# Los RA y CE siguen el anexo I del real decreto. La redacción de algunos criterios está
+# abreviada: para un documento oficial (programación, actas) copia el texto literal del BOE:
+# https://www.boe.es/boe/dias/2026/02/28/pdfs/BOE-A-2026-4672.pdf
+RA1:
+  titulo: "Reconoce las metodologías de desarrollo de software, contrastando las metodologías tradicionales con las ágiles."
+  ce:
+    a: "Se ha descrito la metodología en cascada, su organización y sus fases."
+    b: "Se han identificado las metodologías ágiles, su filosofía y su organización frente a las tradicionales."
+    c: "Se han descrito las herramientas de gestión de proyectos tradicionales y ágiles."
+    d: "Se ha reconocido la integración y el despliegue continuos como parte de las metodologías ágiles."
+    e: "Se ha descrito el despliegue de aplicaciones en contenedores y la integración y el despliegue continuos (CI/CD)."
+RA2:
+  titulo: "Evalúa la ubicación de la infraestructura de tecnologías de la información, diferenciando la infraestructura propia (on premise) de la infraestructura en la nube."
+  ce:
+    a: "Se ha definido la infraestructura en la nube frente a la infraestructura propia."
+    b: "Se ha descrito el funcionamiento de la nube y su vínculo con el modelo de negocio."
+    c: "Se han analizado los beneficios de la nube frente a la infraestructura propia."
+    d: "Se ha diferenciado la infraestructura de nube de la arquitectura de nube."
+    e: "Se han determinado los componentes hardware y software básicos de la nube."
+    f: "Se han caracterizado los servidores, las redes, el almacenamiento y el software de la nube."
+RA3:
+  titulo: "Selecciona el modelo de implementación de nube más adecuado, atendiendo a su funcionalidad, seguridad, escalabilidad o coste."
+  ce:
+    a: "Se ha descrito la nube pública."
+    b: "Se ha descrito la nube privada."
+    c: "Se ha descrito la nube híbrida."
+    d: "Se ha diferenciado la nube pública de la privada según las necesidades."
+    e: "Se ha diferenciado la nube híbrida de la multinube."
+    f: "Se han analizado los entornos híbridos y multinube y sus necesidades de administración y gobernanza."
+RA4:
+  titulo: "Reconoce los principales modelos de servicio en la arquitectura de nube, según los recursos requeridos."
+  ce:
+    a: "Se ha descrito el modelo de software como servicio (SaaS)."
+    b: "Se ha descrito el modelo de plataforma como servicio (PaaS)."
+    c: "Se ha descrito el modelo de infraestructura como servicio (IaaS)."
+    d: "Se ha descrito el modelo sin servidor (Serverless)."
+    e: "Se han comparado los principales servicios de nube y su alcance."
+RA5:
+  titulo: "Crea el acceso a los repositorios de código de infraestructura y de servicios, comprobando las herramientas de gestión y de validación."
+  ce:
+    a: "Se han enumerado las herramientas de despliegue en contenedores, sus objetivos y su funcionamiento."
+    b: "Se han clasificado las herramientas de validación de calidad, de seguridad y de dependencias."
+    c: "Se ha habilitado el acceso a los recursos de producción, definiendo usuarios y perfiles."
+    d: "Se ha configurado el acceso al código fuente con parámetros de seguridad y políticas."
+    e: "Se han validado los cambios de código con pruebas de calidad documentadas."
+    f: "Se han ejecutado comprobaciones periódicas de seguridad del código."
+    g: "Se han validado las dependencias externas antes del despliegue."
+RA6:
+  titulo: "Crea o configura entornos de revisión y de producción mediante ficheros de parámetros y flujos de trabajo."
+  ce:
+    a: "Se han creado ficheros de infraestructura como código y definiciones de hardware por software."
+    b: "Se han creado flujos de trabajo para desplegar el entorno con sus credenciales y configuraciones."
+    c: "Se han configurado las definiciones de control y de seguridad de cada entorno (roles, almacenamiento, API)."
+    d: "Se ha creado en la plataforma la infraestructura definida en los ficheros."
+    e: "Se ha verificado, tras el despliegue, el acceso a todos los recursos."
+RA7:
+  titulo: "Instala, en su caso, el software de automatización y de gestión de paquetes, de configuración y de dependencias."
+  ce:
+    a: "Se han instalado herramientas de automatización y de gestión de paquetes en la infraestructura."
+    b: "Se han creado flujos de mantenimiento y de despliegue para la configuración del software."
+    c: "Se ha verificado que los flujos automatizados producen los resultados esperados."
+    d: "Se han aplicado reglas de seguridad, niveles de servicio y límites de consumo en la ejecución de contenedores."
+    e: "Se han recogido métricas de monitorización para elaborar informes de rendimiento y planificar la capacidad."
+    f: "Se ha documentado el uso de los despliegues y de las imágenes en los repositorios."
+    g: "Se han incorporado acciones automáticas ante eventos de error."

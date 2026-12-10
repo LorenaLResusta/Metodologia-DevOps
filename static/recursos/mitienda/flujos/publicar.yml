@@ -1,0 +1,27 @@
+# .github/workflows/publicar.yml · Construye y publica las imágenes de MiTienda en ghcr.io
+# Etiqueta: hash corto del commit. La usa el flujo «entornos» como version_app.
+name: publicar
+on:
+  push:
+    branches: [main]
+    paths: ["api/**", "web/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  imagen:
+    name: imagen ${{ matrix.servicio }}
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        servicio: [api, web]
+    steps:
+      - uses: actions/checkout@v5
+      - name: Iniciar sesión en ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Construir y publicar
+        run: |
+          IMAGEN="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/mitienda-${{ matrix.servicio }}"
+          docker build -t "$IMAGEN:${GITHUB_SHA::7}" ${{ matrix.servicio }}/
+          docker push "$IMAGEN:${GITHUB_SHA::7}"

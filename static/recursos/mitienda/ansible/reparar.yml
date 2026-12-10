@@ -1,0 +1,36 @@
+# Acción automática ante la alerta «ApiCaida» (UD06 · práctica 6.5)
+# Uso: ansible-playbook reparar.yml -e servidor=rev -e entorno=revision
+- name: Reparar la API de MiTienda
+  hosts: "{{ servidor }}"
+  become: false
+  tasks:
+    - name: Registros recientes de la API antes de tocar nada
+      ansible.builtin.command: docker logs --tail 50 {{ entorno }}-api-1
+      register: registros
+      changed_when: false
+      failed_when: false
+
+    - name: Guardar los registros en ctl para el análisis posterior
+      ansible.builtin.copy:
+        content: "{{ registros.stdout }}\n{{ registros.stderr }}"
+        dest: "/var/log/mitienda/reparacion-{{ entorno }}-{{ ansible_date_time.iso8601_basic_short }}.log"
+        mode: "0640"
+      delegate_to: localhost
+
+    - name: Arrancar o reiniciar los contenedores de la API
+      ansible.builtin.shell: |
+        set -o pipefail
+        docker ps -a --filter "name={{ entorno }}-api-" --format '{{ "{{" }}.Names{{ "}}" }}' | xargs -r docker restart
+      args:
+        executable: /bin/bash
+      changed_when: true
+
+    - name: Comprobar que vuelve a responder
+      ansible.builtin.uri:
+        url: "http://{{ inventory_hostname }}:8080/api/salud"
+        status_code: 200
+      register: salud
+      retries: 10
+      delay: 3
+      until: salud.status == 200
+      delegate_to: localhost

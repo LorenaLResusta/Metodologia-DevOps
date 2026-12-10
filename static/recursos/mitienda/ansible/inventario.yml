@@ -1,0 +1,15 @@
+# Inventario del laboratorio de MiTienda
+all:
+  children:
+    control:
+      hosts:
+        ctl:
+          ansible_connection: local
+    servidores_docker:
+      hosts:
+        rev:
+          entorno: revision
+        prod:
+          entorno: produccion
+  vars:
+    ansible_python_interpreter: /usr/bin/python3

@@ -1,0 +1,33 @@
+# Mantenimiento: actualiza los paquetes de los servidores de uno en uno y comprueba la tienda.
+# Uso: ansible-playbook actualizar.yml
+- name: Actualizar servidores Docker sin perder servicio
+  hosts: servidores_docker
+  become: true
+  serial: 1            # primero rev; si falla, prod no se toca
+  tasks:
+    - name: Paquetes actualizados
+      ansible.builtin.apt:
+        upgrade: safe
+        update_cache: true
+      register: actualizacion
+
+    - name: ¿Hace falta reiniciar?
+      ansible.builtin.stat:
+        path: /var/run/reboot-required
+      register: reinicio
+
+    - name: Reiniciar si lo pide el sistema
+      ansible.builtin.reboot:
+        reboot_timeout: 300
+      when: reinicio.stat.exists
+
+    - name: La tienda responde
+      ansible.builtin.uri:
+        url: "http://{{ inventory_hostname }}:8080/api/salud"
+        status_code: 200
+      register: salud
+      retries: 10
+      delay: 6
+      until: salud.status == 200
+      delegate_to: localhost
+      become: false

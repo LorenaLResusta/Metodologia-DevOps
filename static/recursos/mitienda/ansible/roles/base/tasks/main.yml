@@ -1,0 +1,18 @@
+- name: Paquetes básicos instalados
+  ansible.builtin.apt:
+    name: "{{ base_paquetes }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Zona horaria
+  community.general.timezone:
+    name: "{{ base_zona_horaria }}"
+
+- name: Actualizaciones de seguridad automáticas activadas
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+    mode: "0644"

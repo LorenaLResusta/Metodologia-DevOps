@@ -1,0 +1,16 @@
+[
+  {
+    "id": "reparar",
+    "execute-command": "/opt/mitienda/reparar.sh",
+    "command-working-directory": "/opt/mitienda",
+    "pass-environment-to-command": [
+      { "source": "payload", "name": "alerts.0.labels.entorno", "envname": "ENTORNO" },
+      { "source": "payload", "name": "status", "envname": "ESTADO" }
+    ]
+  },
+  {
+    "id": "registrar",
+    "execute-command": "/opt/mitienda/registrar.sh",
+    "pass-arguments-to-command": [ { "source": "entire-payload" } ]
+  }
+]

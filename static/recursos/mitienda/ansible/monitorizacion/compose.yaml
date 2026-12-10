@@ -1,0 +1,45 @@
+# Monitorización de MiTienda en ctl (UD06 · prácticas 6.4 y 6.5)
+# Uso: docker compose up -d   ·   Prometheus :9090 · Alertmanager :9093 · Grafana :3000
+name: monitorizacion
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./alertas.yml:/etc/prometheus/alertas.yml:ro
+      - datos-prometheus:/prometheus
+    ports: ["9090:9090"]
+    extra_hosts:
+      - "rev:192.168.56.11"
+      - "prod:192.168.56.12"
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    volumes:
+      - ./alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports: ["9093:9093"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:12.1.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin
+    secrets: [grafana_admin]
+    volumes:
+      - datos-grafana:/var/lib/grafana
+    ports: ["3000:3000"]
+    restart: unless-stopped
+
+secrets:
+  grafana_admin:
+    file: ./secrets/grafana_admin.txt     # créalo tú; no se sube a Git
+
+volumes:
+  datos-prometheus: {}
+  datos-grafana: {}

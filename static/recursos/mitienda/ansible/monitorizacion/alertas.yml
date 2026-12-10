@@ -1,0 +1,33 @@
+groups:
+  - name: mitienda
+    rules:
+      # absent_over_time conserva las etiquetas con «=»: así la alerta sabe de qué entorno es
+      - alert: ApiCaida
+        expr: absent_over_time(container_last_seen{entorno="revision", name=~"revision-api-.*"}[1m])
+        for: 30s
+        labels: {severidad: critica}
+        annotations:
+          resumen: "La API de MiTienda no está en marcha en revisión"
+
+      - alert: ApiCaida
+        expr: absent_over_time(container_last_seen{entorno="produccion", name=~"produccion-api-.*"}[1m])
+        for: 30s
+        labels: {severidad: critica}
+        annotations:
+          resumen: "La API de MiTienda no está en marcha en producción"
+
+      - alert: MemoriaApiAlta
+        expr: >
+          container_memory_working_set_bytes{name=~".*-api-.*"}
+          / container_spec_memory_limit_bytes{name=~".*-api-.*"} > 0.9
+        for: 2m
+        labels: {severidad: aviso}
+        annotations:
+          resumen: "{{ $labels.name }} usa más del 90 % de su memoria"
+
+      - alert: DiscoCasiLleno
+        expr: node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.15
+        for: 5m
+        labels: {severidad: aviso}
+        annotations:
+          resumen: "Queda menos del 15 % de disco en {{ $labels.instance }}"
