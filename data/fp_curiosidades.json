@@ -1,0 +1,100 @@
+{
+ "paginas": {
+  "ud01-metodologias/ud01-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "El manifiesto ágil cabe en una página",
+    "texto": "En 2001, 17 desarrolladores reunidos en una estación de esquí de Utah escribieron el Manifiesto Ágil: cuatro valores y doce principios. DevOps lleva esas ideas también a la operación.",
+    "fuente": "Manifiesto por el Desarrollo Ágil de Software",
+    "url": "https://agilemanifesto.org/iso/es/manifesto.html"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "10 despliegues al día en Flickr",
+    "texto": "En 2009 John Allspaw y Paul Hammond contaron en la conferencia Velocity cómo Flickr desplegaba más de 10 veces al día gracias a la colaboración entre desarrollo y sistemas. Inspiró a Patrick Debois a organizar las primeras DevOpsDays, de donde viene el nombre.",
+    "fuente": "Wikipedia · DevOps",
+    "url": "https://en.wikipedia.org/wiki/DevOps"
+   }
+  ],
+  "ud02-infraestructura/ud02-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "AWS empezó por necesidad interna",
+    "texto": "Amazon construyó herramientas para que sus equipos no tuvieran que montar servidores cada vez, y en 2006 empezó a venderlas: primero S3 y después EC2.",
+    "fuente": "Wikipedia · Amazon Web Services",
+    "url": "https://es.wikipedia.org/wiki/Amazon_Web_Services"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "37signals deja la nube",
+    "texto": "La empresa de Basecamp y HEY sacó sus aplicaciones de la nube pública en 2023 y las llevó a servidores propios. Calcula un ahorro de más de 10 millones de dólares en cinco años. Nube o infraestructura propia depende de cada caso.",
+    "fuente": "DHH · Our cloud-exit savings will now top ten million",
+    "url": "https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd"
+   }
+  ],
+  "ud03-modelos-nube/ud03-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "La definición oficial de nube",
+    "texto": "El NIST de EE. UU. publicó en 2011 una definición de computación en la nube con cinco características, tres modelos de servicio (IaaS, PaaS y SaaS) y cuatro de despliegue. Es la que usan casi todos los libros.",
+    "fuente": "NIST · SP 800-145",
+    "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "El fin del Heroku gratuito",
+    "texto": "El 28 de noviembre de 2022 Heroku eliminó sus planes gratuitos. Miles de proyectos de estudiantes y aficionados tuvieron que migrar o pagar: depender de un PaaS significa depender de sus condiciones.",
+    "fuente": "Heroku Blog · Heroku's next chapter",
+    "url": "https://www.heroku.com/blog/next-chapter/"
+   }
+  ],
+  "ud04-repositorios/ud04-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Adiós a las contraseñas en Git",
+    "texto": "Desde agosto de 2021 GitHub no acepta contraseñas para operaciones Git: hay que usar tokens o claves SSH.",
+    "fuente": "GitHub Blog · Token authentication requirements",
+    "url": "https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations/"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "11 líneas que rompieron Internet",
+    "texto": "En 2016 un desarrollador retiró de npm sus paquetes, entre ellos left-pad, de solo 11 líneas. Miles de proyectos, incluidos Babel y React, dejaron de compilar. Controlar de qué repositorios dependes es parte del trabajo.",
+    "fuente": "Wikipedia · npm left-pad incident",
+    "url": "https://en.wikipedia.org/wiki/Npm_left-pad_incident"
+   }
+  ],
+  "ud05-entornos-codigo/ud05-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Servidores copo de nieve",
+    "texto": "Martin Fowler llama «snowflake server» al servidor configurado a mano durante años: único, como un copo de nieve, e imposible de reproducir. La infraestructura como código existe para evitarlos.",
+    "fuente": "Martin Fowler · Snowflake server",
+    "url": "https://martinfowler.com/bliki/SnowflakeServer.html"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Terraform cambia de licencia y nace OpenTofu",
+    "texto": "En agosto de 2023 HashiCorp cambió la licencia de Terraform a una no libre (BSL). La comunidad creó OpenTofu, un fork libre que hoy mantiene la Linux Foundation.",
+    "fuente": "OpenTofu",
+    "url": "https://opentofu.org/"
+   }
+  ],
+  "ud06-automatizacion/ud06-teoria.md": [
+   {
+    "tipo": "sabias",
+    "titulo": "Ansible viene de la ciencia ficción",
+    "texto": "Ansible toma el nombre del comunicador instantáneo que inventó Ursula K. Le Guin en su novela «El mundo de Rocannon» (1966): un aparato para dar órdenes a distancia al momento.",
+    "fuente": "Wikipedia · Ansible (software)",
+    "url": "https://es.wikipedia.org/wiki/Ansible_(software)"
+   },
+   {
+    "tipo": "caso",
+    "titulo": "Netflix rompe sus servidores a propósito",
+    "texto": "Desde 2011 Netflix usa Chaos Monkey, un programa que apaga al azar servidores en producción para comprobar que el sistema aguanta. Es el origen de la ingeniería del caos.",
+    "fuente": "Wikipedia · Chaos engineering",
+    "url": "https://en.wikipedia.org/wiki/Chaos_engineering"
+   }
+  ]
+ }
+}
