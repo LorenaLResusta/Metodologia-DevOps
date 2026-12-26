@@ -1,0 +1,49 @@
+quiz:
+- q: "¿Qué contiene un buen pull request?"
+  o: ["Un cambio pequeño con una explicación", "Todo el trabajo del mes", "Solo el código", "Varios temas a la vez"]
+  e: "Lo pequeño se revisa bien y se deshace fácil."
+  ref: "2-git-y-los-flujos-de-ramas"
+- q: "¿Qué evita proteger la rama `main`?"
+  o: ["Que alguien suba cambios sin revisión ni pruebas", "Que se pueda leer", "Que haya ramas", "Que se clone"]
+  e: "Se exige un PR aprobado y la CI en verde."
+  ref: "4-proteger-el-código-fuente"
+- q: "¿Dónde se guardan los secretos que usa un flujo de GitHub Actions?"
+  o: ["En los secretos del repositorio o de la organización", "En el fichero YAML", "En el README", "En un comentario"]
+  e: "Mejor aún si se evitan con OIDC."
+  ref: "3-acceso-usuarios-perfiles-y-credenciales"
+- q: "¿Qué permiso se da a un token de automatización?"
+  o: ["El mínimo y con caducidad", "Todos, por si acaso", "De administrador", "Ninguno"]
+  e: "Si se filtra, el daño será menor."
+  ref: "3-acceso-usuarios-perfiles-y-credenciales"
+- q: "¿Qué detecta un análisis de secretos?"
+  o: ["Claves escritas en el código", "Errores de ortografía", "Bucles infinitos", "Ramas viejas"]
+  e: "Es mejor que avise antes de subir el commit."
+  ref: "5-validación-calidad-seguridad-y-dependencias"
+- q: "¿Para qué sirve Dependabot?"
+  o: ["Propone actualizar dependencias con fallos o anticuadas", "Escribe pruebas", "Borra ramas", "Hace copias"]
+  e: "Cada propuesta pasa por la CI como cualquier otro cambio."
+  ref: "5-validación-calidad-seguridad-y-dependencias"
+- q: "¿Qué es CODEOWNERS?"
+  o: ["Un fichero que dice quién debe revisar cada parte", "La licencia", "Una lista de clientes", "El historial"]
+  e: "La revisión se pide sola."
+  ref: "4-proteger-el-código-fuente"
+parejas:
+- ["GitFlow", "Muchas ramas y versiones planificadas"]
+- ["GitHub Flow", "Una rama principal y ramas cortas"]
+- ["SAST", "Analiza el código sin ejecutarlo"]
+- ["SCA", "Analiza las dependencias"]
+- ["Linter", "Revisa el estilo y errores simples"]
+- ["`.gitignore`", "Lo que Git no debe seguir"]
+caza:
+  titulo: "Flujo de trabajo de un repositorio, con tres errores"
+  lineas:
+  - ["git switch -c arregla-carrito"]
+  - ["# se edita el código"]
+  - ["git add ."]
+  - ["git commit -m \"cosas\"", "No explica nada. Mejor: «Corrige el total del carrito con descuento»."]
+  - ["git push -u origin arregla-carrito"]
+  - ["# se abre el pull request y la CI pasa"]
+  - ["# lo aprueba la misma persona que lo escribió", "La revisión la hace otra persona: quien escribe no ve sus propios fallos."]
+  - ["# se fusiona y se borra la rama"]
+  - ["echo \"DB_PASS=1234\" >> .env"]
+  - ["git add -f .env && git commit -m \"Añade configuración\"", "Sube una contraseña al historial. Va en un gestor de secretos y .env en .gitignore."]

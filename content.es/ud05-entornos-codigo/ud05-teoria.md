@@ -393,6 +393,9 @@ Un `apply` correcto solo significa que la API de Docker aceptó las órdenes. Ha
 {{< recurso tipo="Docs" titulo="Proveedor de Docker" autor="Registro de OpenTofu" url="https://search.opentofu.org/provider/kreuzwerker/docker/latest" desc="Referencia de docker_container, docker_network, docker_volume y docker_image." >}}
 {{< recurso tipo="Docs" titulo="Usar entornos para el despliegue" autor="GitHub Docs" url="https://docs.github.com/es/actions/deployment/targeting-different-environments/using-environments-for-deployment" desc="Secretos por entorno, revisores obligatorios y ramas permitidas." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-entornos-codigo/ud05-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Morris, K. *Infrastructure as Code*, 2.ª ed. O'Reilly, 2020.

@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué fase del ciclo de vida del software suele costar más a lo largo de los años?"
+  o: ["El mantenimiento", "El análisis", "El diseño", "La instalación"]
+  e: "Un programa se escribe una vez y se mantiene durante años."
+  ref: "1-el-ciclo-de-vida-del-software"
+- q: "¿Cuándo tiene sentido la metodología en cascada?"
+  o: ["Con requisitos cerrados y estables", "Cuando el cliente cambia de idea cada semana", "En una empresa pequeña siempre", "Nunca"]
+  e: "Por ejemplo, un proyecto con normas que no van a cambiar."
+  ref: "2-la-metodología-en-cascada"
+- q: "¿Qué limita un tablero Kanban?"
+  o: ["El trabajo en curso", "El número de personas", "Las horas de reunión", "El presupuesto"]
+  e: "Acabar tareas vale más que empezarlas."
+  ref: "3-las-metodologías-ágiles"
+- q: "¿Para qué sirve la retrospectiva?"
+  o: ["Para mejorar la forma de trabajar del equipo", "Para enseñar el producto", "Para repartir tareas", "Para estimar costes"]
+  e: "El producto se enseña en la revisión del sprint."
+  ref: "3-las-metodologías-ágiles"
+- q: "¿Qué busca DevOps?"
+  o: ["Que desarrollo y operaciones compartan responsabilidad", "Que no haga falta operaciones", "Tener más herramientas", "Eliminar las pruebas"]
+  e: "Es sobre todo una forma de trabajar."
+  ref: "5-devops"
+- q: "¿Qué debe pasar cuando la integración continua falla en la rama principal?"
+  o: ["Arreglarla tiene prioridad", "Se desactiva", "Se espera al viernes", "Se ignora"]
+  e: "Si la rama principal está rota, nadie sabe si su cambio funciona."
+  ref: "6-integración-y-despliegue-continuos-cicd"
+- q: "¿Por qué ayudan los contenedores en CI/CD?"
+  o: ["La misma imagen probada es la que se despliega", "Hacen innecesarias las pruebas", "Escriben el código", "Quitan los errores"]
+  e: "Se acaba el «en mi máquina funciona»."
+  ref: "7-contenedores-en-un-flujo-cicd"
+parejas:
+- ["Historia de usuario", "Necesidad contada por quien la tiene"]
+- ["Sprint", "Periodo corto y fijo de trabajo"]
+- ["Scrum Master", "Ayuda al equipo y quita obstáculos"]
+- ["Lead time", "Del commit a producción"]
+- ["Definición de hecho", "Lo que debe cumplir una tarea para acabar"]
+- ["WIP", "Trabajo en curso"]
+caza:
+  titulo: "Reglas de un equipo que «hace Scrum», con tres errores"
+  lineas:
+  - ["1. Sprints de dos semanas."]
+  - ["2. La reunión diaria dura 15 minutos."]
+  - ["3. En la reunión diaria cada persona rinde cuentas al jefe.", "Es para que el equipo se coordine, no para rendir cuentas."]
+  - ["4. El Product Owner ordena el backlog."]
+  - ["5. A mitad de sprint se añade todo lo que pida ventas.", "Rompe el objetivo del sprint. Lo nuevo va al backlog y se prioriza."]
+  - ["6. En la revisión se enseña lo terminado."]
+  - ["7. Una tarea está hecha cuando funciona en el portátil de quien la programó.", "Falta la definición de hecho: revisada, probada e integrada."]
+  - ["8. La retrospectiva acaba con una mejora concreta."]

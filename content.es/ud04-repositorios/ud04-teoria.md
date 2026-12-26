@@ -254,6 +254,9 @@ Una aplicación moderna tiene **decenas o cientos de dependencias**: bibliotecas
 {{< recurso tipo="Docs" titulo="Acerca de los conjuntos de reglas" autor="GitHub Docs" url="https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets" desc="Cómo proteger ramas con rulesets." >}}
 {{< recurso tipo="Docs" titulo="OWASP Top 10 CI/CD Security Risks" autor="OWASP" url="https://owasp.org/www-project-top-10-ci-cd-security-risks/" desc="Los riesgos más importantes de los flujos de CI/CD y cómo evitarlos." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-repositorios/ud04-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - GitHub Docs. *Roles de repositorio para una organización*.

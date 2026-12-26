@@ -1,0 +1,60 @@
+quiz:
+- q: "¿Qué ventaja tiene la infraestructura como código?"
+  o: ["Se puede revisar, repetir y recuperar", "No necesita permisos", "Es gratis", "No se equivoca nunca"]
+  e: "Está en Git, como el resto del proyecto."
+  ref: "2-infraestructura-como-código"
+- q: "¿Qué significa que sea declarativa?"
+  o: ["Describes el resultado y la herramienta decide los pasos", "Describes cada paso", "La escribes en papel", "Se ejecuta una vez"]
+  e: "Es la diferencia entre pedir un plato y seguir la receta."
+  ref: "2-infraestructura-como-código"
+- q: "¿Qué orden de OpenTofu enseña los cambios sin hacerlos?"
+  o: ["`tofu plan`", "`tofu apply`", "`tofu init`", "`tofu destroy`"]
+  e: "Léelo siempre antes de aplicar."
+  ref: "3-opentofu"
+- q: "¿Cómo evitas repetir el código para prueba y producción?"
+  o: ["Con variables y un fichero de valores por entorno", "Copiando la carpeta", "Editando a mano", "Con dos cuentas de Git"]
+  e: "Así los dos entornos solo difieren en lo que debe cambiar."
+  ref: "4-parámetros-por-entorno"
+- q: "¿Qué guarda el estado de OpenTofu?"
+  o: ["La relación entre el código y los recursos reales, a veces con secretos", "Solo la fecha", "El código", "Los registros"]
+  e: "Por eso se guarda cifrado, compartido y con bloqueo."
+  ref: "5-el-estado-y-los-secretos"
+- q: "Alguien cambia un puerto a mano en la consola. ¿Cómo se llama?"
+  o: ["Deriva", "Rebase", "Rollback", "Parche"]
+  e: "El siguiente `plan` lo mostrará."
+  ref: "5-el-estado-y-los-secretos"
+- q: "¿Qué conviene exigir antes de aplicar en producción desde un flujo?"
+  o: ["Una aprobación humana del plan", "Nada", "Que sea viernes", "Un correo"]
+  e: "GitHub lo permite con los entornos protegidos."
+  ref: "6-flujos-de-trabajo-que-crean-los-entornos"
+parejas:
+- ["`tofu init`", "Descarga los proveedores"]
+- ["`tofu apply`", "Aplica los cambios"]
+- ["`tofu destroy`", "Elimina lo creado"]
+- ["Módulo", "Código reutilizable"]
+- ["`output`", "Valor que se muestra al terminar"]
+- ["Preproducción", "Copia de producción para ensayar"]
+caza:
+  titulo: "Este código de OpenTofu tiene tres errores"
+  lineas:
+  - ["terraform {"]
+  - ["  required_providers {"]
+  - ["    docker = { source = \"kreuzwerker/docker\" }", "Falta fijar la versión. Una versión nueva podría romperlo sin avisar."]
+  - ["  }"]
+  - ["}"]
+  - ["variable \"puerto\" {"]
+  - ["  type    = number"]
+  - ["  default = 8080"]
+  - ["}"]
+  - ["resource \"docker_image\" \"web\" {"]
+  - ["  name = \"nginx:latest\"", "latest cambia con el tiempo. Se usa una versión concreta."]
+  - ["}"]
+  - ["resource \"docker_container\" \"web\" {"]
+  - ["  name  = \"web\""]
+  - ["  image = docker_image.web.image_id"]
+  - ["  env   = [\"DB_PASS=secreta123\"]", "El secreto queda en Git y en el estado. Se pasa como variable marcada como sensitive."]
+  - ["  ports {"]
+  - ["    internal = 80"]
+  - ["    external = var.puerto"]
+  - ["  }"]
+  - ["}"]

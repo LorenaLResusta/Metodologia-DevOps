@@ -256,6 +256,9 @@ Las plataformas de ejecución (Docker Engine, Podman, Kubernetes) las estudias e
 
 > Los enlaces de vídeo abren una búsqueda en YouTube: elige el resultado más reciente y claro.
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-metodologias/ud01-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Manifiesto por el Desarrollo Ágil de Software: <https://agilemanifesto.org/iso/es/manifesto.html>

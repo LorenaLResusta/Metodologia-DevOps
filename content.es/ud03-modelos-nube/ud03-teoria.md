@@ -249,6 +249,9 @@ Una base de datos PostgreSQL para MiTienda:
 {{< recurso tipo="Docs" titulo="Tipos de computación en la nube" autor="Microsoft Learn" url="https://learn.microsoft.com/es-es/training/modules/describe-cloud-compute/" desc="Módulo gratuito sobre modelos de implementación y de servicio." >}}
 {{< recurso tipo="Docs" titulo="Fundamentos de FinOps" autor="FinOps Foundation" url="https://www.finops.org/introduction/what-is-finops/" desc="Qué es la gestión financiera de la nube y por dónde empezar." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-modelos-nube/ud03-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Mell, P. y Grance, T. *The NIST Definition of Cloud Computing*. NIST SP 800-145.
