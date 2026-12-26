@@ -1,0 +1,57 @@
+quiz:
+- q: "¿Qué significa idempotente?"
+  o: ["Repetirlo deja el mismo resultado", "Que va rápido", "Que solo se ejecuta una vez", "Que no falla nunca"]
+  e: "Puedes lanzar el playbook sin miedo a duplicar nada."
+  ref: "1-gestión-de-la-configuración"
+- q: "¿Qué necesita Ansible en los equipos que administra?"
+  o: ["SSH y Python, sin agente", "Un agente instalado", "Docker", "Un navegador"]
+  e: "Por eso es fácil de empezar a usar."
+  ref: "2-ansible"
+- q: "¿Dónde se guardan cifrados los secretos de Ansible?"
+  o: ["En Ansible Vault", "En el inventario", "En el README", "En un handler"]
+  e: "El fichero cifrado sí se puede subir a Git."
+  ref: "2-ansible"
+- q: "¿Qué diferencia un SLI de un SLO?"
+  o: ["El SLI es la medida y el SLO, el objetivo", "Son lo mismo", "El SLO es una multa", "El SLI es un contrato"]
+  e: "El contrato con el cliente es el SLA."
+  ref: "5-reglas-de-seguridad-niveles-de-servicio-y-consumo"
+- q: "¿Por qué se pone un límite de memoria a un contenedor?"
+  o: ["Para que uno no deje sin memoria a los demás", "Para que vaya más rápido", "Porque es obligatorio", "Para ahorrar disco"]
+  e: "Hay que medir antes de elegir el valor."
+  ref: "5-reglas-de-seguridad-niveles-de-servicio-y-consumo"
+- q: "El uso medio de CPU es del 20 %, pero la web va lenta. ¿Qué miras?"
+  o: ["Los percentiles de latencia, la memoria y el disco", "Nada, está bien", "El color de la web", "El precio"]
+  e: "Una media esconde los picos."
+  ref: "6-métricas-rendimiento-y-capacidad"
+- q: "Un reinicio automático ocurre cada diez minutos. ¿Qué haces?"
+  o: ["Buscar la causa: el reinicio tapa un fallo", "Dejarlo así", "Reiniciar cada cinco", "Quitar la alerta"]
+  e: "Una acción automática tiene que avisar y tener un límite."
+  ref: "8-acciones-automáticas-ante-errores"
+parejas:
+- ["Inventario", "Lista de equipos"]
+- ["Playbook", "Tareas en orden"]
+- ["Rol", "Tareas reutilizables"]
+- ["Handler", "Tarea que se lanza si algo cambia"]
+- ["`--check`", "Simula sin cambiar nada"]
+- ["p95", "El 95 % tarda menos que esto"]
+caza:
+  titulo: "Playbook de Ansible con tres errores"
+  lineas:
+  - ["- name: Servidor web"]
+  - ["  hosts: web"]
+  - ["  become: true"]
+  - ["  tasks:"]
+  - ["    - name: Instala nginx"]
+  - ["      ansible.builtin.apt:"]
+  - ["        name: nginx"]
+  - ["        state: latest", "Actualiza sin control en cada ejecución. Se usa present o una versión fija."]
+  - ["    - name: Copia la configuración"]
+  - ["      ansible.builtin.template:"]
+  - ["        src: web.conf.j2"]
+  - ["        dest: /etc/nginx/conf.d/web.conf"]
+  - ["      notify: Recarga nginx"]
+  - ["    - name: Añade el equipo a hosts"]
+  - ["      ansible.builtin.shell: echo \"10.0.0.5 api\" >> /etc/hosts", "No es idempotente: añade una línea cada vez. Se usa lineinfile."]
+  - ["  handlers:"]
+  - ["    - name: Reinicia nginx", "No coincide con notify («Recarga nginx») y el playbook falla al no encontrarlo."]
+  - ["      ansible.builtin.service: { name: nginx, state: reloaded }"]

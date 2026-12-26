@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué es la virtualización?"
+  o: ["Repartir un equipo físico entre varias máquinas virtuales", "Trabajar desde casa", "Copiar un disco", "Un tipo de red"]
+  e: "Es la base sobre la que se construyó la nube."
+  ref: "1-infraestructura-ti"
+- q: "¿Qué significa «pago por uso»?"
+  o: ["Pagas lo que consumes", "Pagas una licencia", "Pagas al comprar", "Pagas por persona"]
+  e: "También significa que lo que se queda encendido se paga."
+  ref: "2-cómo-funciona-la-nube"
+- q: "¿Qué inconveniente tiene la nube?"
+  o: ["Dependes de un proveedor y de la conexión", "No se puede crecer", "Hay que comprar servidores", "Tarda meses"]
+  e: "Cambiar de proveedor puede costar. Conviene pensarlo antes."
+  ref: "3-beneficios-e-inconvenientes"
+- q: "¿Qué es una región?"
+  o: ["Una zona geográfica con varios centros de datos separados", "Un servidor", "Una carpeta", "Un usuario"]
+  e: "Dentro tiene varias zonas de disponibilidad."
+  ref: "2-cómo-funciona-la-nube"
+- q: "¿Qué diferencia infraestructura de arquitectura de nube?"
+  o: ["La infraestructura son las piezas y la arquitectura, cómo se combinan", "Son lo mismo", "La arquitectura es el edificio", "La infraestructura es el dibujo"]
+  e: "Como los ladrillos y el plano."
+  ref: "4-infraestructura-de-nube-frente-a-arquitectura-de-nube"
+- q: "Una instancia necesita un disco rápido para su base de datos. ¿Qué almacenamiento usa?"
+  o: ["De bloques", "De objetos", "Cinta", "Una caché"]
+  e: "El de objetos se usa por HTTP y es mejor para ficheros."
+  ref: "5-componentes-de-la-nube"
+- q: "¿Qué pieza reparte las peticiones entre varios servidores?"
+  o: ["El balanceador de carga", "El DNS local", "El disco", "El cortafuegos"]
+  e: "Además deja de enviar tráfico al que no responde."
+  ref: "5-componentes-de-la-nube"
+parejas:
+- ["Escalado vertical", "Una máquina más grande"]
+- ["Escalado horizontal", "Más máquinas"]
+- ["OPEX", "Gasto que se paga según se usa"]
+- ["CAPEX", "Inversión que se paga al principio"]
+- ["Elasticidad", "Crecer y encoger según la demanda"]
+- ["Latencia", "Tiempo que tarda la respuesta"]
+caza:
+  titulo: "Propuesta para la web de un festival, con tres errores"
+  lineas:
+  - ["Región: la más cercana al público, en Europa"]
+  - ["Web: dos instancias en dos zonas, detrás de un balanceador"]
+  - ["Base de datos: en una sola instancia y sin copias, porque la nube no falla", "La nube también falla. Hacen falta copias y una réplica."]
+  - ["Imágenes: almacenamiento de objetos"]
+  - ["Escalado: automático según las peticiones"]
+  - ["Tamaño: 20 servidores encendidos todo el año por si hay un pico", "Se pagarían 20 servidores vacíos. Para eso está la elasticidad."]
+  - ["Seguridad: es cosa del proveedor", "Es compartida. Los datos, los accesos y la configuración son cosa tuya."]
+  - ["Alarma de gasto: a los 100 euros"]

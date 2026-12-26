@@ -13,5 +13,6 @@ weight: 20
 |---|---|
 | [Teoría](/ud02-infraestructura/ud02-teoria/) | Infraestructura propia y en la nube, características NIST, modelo de negocio (CAPEX y OPEX), regiones y zonas, componentes, infraestructura frente a arquitectura (3 h) |
 | [Prácticas](/ud02-infraestructura/ud02-practicas/) | Inventario y coste total de MiTienda, recorrido por una nube pública con la calculadora de precios, informe de migración y tarea del proyecto (4 h) |
+| [Juego](/ud02-infraestructura/ud02-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 7 horas (3 h de teoría y 4 h de prácticas).

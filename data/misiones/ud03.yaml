@@ -1,0 +1,46 @@
+quiz:
+- q: "Varios ayuntamientos comparten una nube solo para ellos. ¿Qué modelo es?"
+  o: ["Nube comunitaria", "Nube pública", "Nube híbrida", "Multinube"]
+  e: "Comparten necesidades, por ejemplo las legales."
+  ref: "1-modelos-de-implementación"
+- q: "¿Qué problema añade la multinube?"
+  o: ["Hay que dominar y vigilar varios proveedores", "No se puede usar Internet", "Es ilegal", "Solo admite un usuario"]
+  e: "Evita depender de uno solo, a cambio de más complejidad."
+  ref: "2-administración-y-gobernanza-de-entornos-híbridos-y-multinube"
+- q: "¿Qué es la gobernanza de la nube?"
+  o: ["Las normas sobre quién crea qué, cómo y con qué límite", "Una ley", "Un servidor central", "Un programa antivirus"]
+  e: "Sin normas aparecen recursos que nadie reconoce."
+  ref: "2-administración-y-gobernanza-de-entornos-híbridos-y-multinube"
+- q: "En IaaS, ¿de qué te ocupas tú?"
+  o: ["Del sistema operativo hacia arriba", "Del edificio", "De los discos físicos", "De nada"]
+  e: "El proveedor lleva el hardware y la virtualización."
+  ref: "3-modelos-de-servicio"
+- q: "Un equipo pequeño quiere publicar una web en Python sin administrar servidores. ¿Qué elige?"
+  o: ["PaaS o contenedores gestionados", "IaaS", "Un servidor propio", "SaaS de correo"]
+  e: "Se centra en su código."
+  ref: "4-criterios-para-elegir-el-modelo-de-servicio"
+- q: "¿Cuándo encaja mal el modelo sin servidor?"
+  o: ["En procesos largos y constantes", "En tareas ocasionales", "En eventos sueltos", "En picos imprevisibles"]
+  e: "Si algo funciona las 24 horas, suele salir más barato un servidor."
+  ref: "4-criterios-para-elegir-el-modelo-de-servicio"
+- q: "¿Qué pregunta ayuda a elegir el modelo de servicio?"
+  o: ["¿Qué queremos administrar y qué no?", "¿Cuál tiene mejor logotipo?", "¿Cuál es el más nuevo?", "¿Cuál usa la competencia?"]
+  e: "Más control significa también más trabajo."
+  ref: "4-criterios-para-elegir-el-modelo-de-servicio"
+parejas:
+- ["IaaS", "Máquinas virtuales y redes"]
+- ["PaaS", "Subes el código y funciona"]
+- ["SaaS", "Usas la aplicación terminada"]
+- ["FaaS", "Una función que se ejecuta con un evento"]
+- ["Etiquetas", "Saber de quién es cada recurso"]
+- ["Nube privada", "Uso de una sola organización"]
+caza:
+  titulo: "Política de uso de la nube con tres errores"
+  lineas:
+  - ["1. Todo recurso lleva las etiquetas proyecto, entorno y responsable."]
+  - ["2. Cada equipo comparte una única cuenta de administrador.", "Con una cuenta compartida no se sabe quién hizo qué. Cada persona usa la suya."]
+  - ["3. Segundo factor obligatorio."]
+  - ["4. Los entornos de prueba se apagan por la noche."]
+  - ["5. Cualquiera puede crear en cualquier región del mundo.", "Los datos personales podrían salir de la UE. Se limitan las regiones."]
+  - ["6. Aviso al 80 % del presupuesto."]
+  - ["7. La cuenta raíz se usa para el trabajo diario.", "Se guarda bajo llave. Para el día a día se usan permisos limitados."]

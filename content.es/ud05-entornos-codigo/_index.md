@@ -13,5 +13,6 @@ Un entorno creado a mano es imposible de repetir exactamente. En esta unidad des
 |---|---|
 | [Teoría](/ud05-entornos-codigo/ud05-teoria/) | Entornos, infraestructura como código, OpenTofu (proveedores, recursos, plan y apply, estado), variables y módulos, secretos y cifrado del estado, flujos de trabajo con entornos protegidos (3,5 h) |
 | [Prácticas](/ud05-entornos-codigo/ud05-practicas/) | Primeros pasos con OpenTofu, módulo y ficheros de parámetros, estado remoto cifrado, flujo que despliega los entornos, reto de entorno efímero y tarea del proyecto (8,5 h) |
+| [Juego](/ud05-entornos-codigo/ud05-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 12 horas (3,5 h de teoría y 8,5 h de prácticas).

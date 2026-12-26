@@ -208,6 +208,9 @@ Los marcos de **buena arquitectura** de los proveedores (AWS Well-Architected, A
 {{< recurso tipo="Curso" titulo="AWS Cloud Practitioner Essentials" autor="AWS Skill Builder (gratis, con subtítulos)" url="https://skillbuilder.aws/" desc="Curso oficial introductorio: infraestructura global, servicios básicos y precios." >}}
 {{< recurso tipo="Docs" titulo="Definición de computación en la nube (SP 800-145)" autor="NIST" url="https://csrc.nist.gov/pubs/sp/800/145/final" desc="El documento de tres páginas que todo el mundo cita." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-infraestructura/ud02-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Mell, P. y Grance, T. *The NIST Definition of Cloud Computing*. NIST SP 800-145, 2011.

@@ -13,5 +13,6 @@ El repositorio es la **puerta de entrada** de todo lo que acabará en producció
 |---|---|
 | [Teoría](/ud04-repositorios/ud04-teoria/) | Herramientas de despliegue en contenedores, Git y flujos de ramas, identidad y perfiles, protección de ramas, validación de calidad, seguridad y dependencias, cadena de suministro (3,5 h) |
 | [Prácticas](/ud04-repositorios/ud04-practicas/) | Organización y perfiles, reglas de la rama principal, pre-commit, flujo de calidad, análisis de seguridad y dependencias, catálogo de herramientas y tarea del proyecto (8,5 h) |
+| [Juego](/ud04-repositorios/ud04-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 12 horas (3,5 h de teoría y 8,5 h de prácticas).

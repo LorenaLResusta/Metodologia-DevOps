@@ -286,6 +286,9 @@ Reglas para que la automatización no empeore las cosas:
 {{< recurso tipo="Docs" titulo="Primeros pasos con Prometheus" autor="Prometheus" url="https://prometheus.io/docs/prometheus/latest/getting_started/" desc="Configurar un scrape y consultar con PromQL." >}}
 {{< recurso tipo="Libro" titulo="Site Reliability Engineering" autor="Google (gratuito en línea)" url="https://sre.google/sre-book/table-of-contents/" desc="Capítulos de SLO, presupuestos de errores y postmortems sin culpables." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-automatizacion/ud06-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Documentación de Ansible: <https://docs.ansible.com/>
