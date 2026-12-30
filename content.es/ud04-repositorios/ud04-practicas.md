@@ -149,6 +149,8 @@ Luis subió el viernes un cambio directo a `main` «sin importancia» y la tiend
 
 #### Desarrollo
 
+{{< ilustra id="ud04-p-rama" alt="Dos caminos hacia main. El push directo está prohibido. El otro pasa por una rama, un pull request con las comprobaciones en verde y una aprobación, y entonces se fusiona." pie="El objetivo de la práctica: que solo exista el camino de abajo." >}}
+
 {{% steps %}}
 
 1. **Propietarios del código.** Crea `.github/CODEOWNERS`:

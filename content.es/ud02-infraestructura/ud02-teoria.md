@@ -91,6 +91,8 @@ Para un negocio que empieza o que tiene picos muy marcados, convertir CAPEX en O
 
 Los proveedores ofrecen además **modelos de precio** distintos: bajo demanda (el más caro, sin compromiso), **reservas o planes de ahorro** de uno o tres años (descuentos importantes a cambio de compromiso) e **instancias de subasta** (*spot*), muy baratas pero que el proveedor puede retirar con poco aviso.
 
+{{< ilustra id="ud02-capex-opex" alt="Gasto acumulado. Con servidores propios hay un gasto grande al principio y otro al renovar. En la nube el gasto empieza en cero y crece con el uso. Las líneas se pueden cruzar." pie="La nube no siempre es más barata: depende de cuánto se use y durante cuánto tiempo." >}}
+
 ### 2.2 El coste total de propiedad (TCO)
 
 Comparar el precio de un servidor con el precio de una VM en la nube es un error clásico. Hay que comparar el **coste total de propiedad** (*total cost of ownership*) durante la vida útil del equipo, normalmente tres a cinco años:
@@ -119,6 +121,8 @@ Comparar el precio de un servidor con el precio de una VM en la nube es un error
 ### 3.1 El modelo de responsabilidad compartida
 
 En la nube la seguridad se **reparte**: el proveedor protege la nube (centros de datos, hardware, hipervisor) y el cliente protege lo que pone **en** la nube (sus datos, sus usuarios, la configuración de su red, sus sistemas operativos). La frontera se mueve según el modelo de servicio, como verás en la UD03. La mayoría de las filtraciones en la nube no se deben a fallos del proveedor sino a **configuraciones del cliente**: almacenamiento público por error, claves subidas a un repositorio, puertos abiertos a Internet.
+
+{{< ilustra id="ud02-responsabilidad" alt="Responsabilidad compartida. El proveedor protege la nube: edificios, servidores, red. El cliente protege lo que pone en ella: datos, usuarios y permisos, configuración." pie="El proveedor cierra el edificio; la puerta de tu piso la cierras tú." >}}
 
 ## 4. Infraestructura de nube frente a arquitectura de nube
 

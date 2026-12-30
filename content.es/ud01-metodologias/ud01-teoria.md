@@ -97,6 +97,8 @@ Criterios de aceptación:
 - El botón Comprar está desactivado si no hay stock.
 ```
 
+{{< ilustra id="ud01-scrum" alt="Un sprint de Scrum. De la pila del producto se eligen unas tareas para la pila del sprint, se trabaja de una a cuatro semanas con una reunión corta cada día, y al final hay algo que funciona, una revisión y una retrospectiva. Después empieza otro." pie="Cada vuelta termina con algo que se puede enseñar." >}}
+
 ### 3.2 Kanban
 
 **Kanban** nace en la fabricación de Toyota. No tiene sprints: el trabajo **fluye** por un tablero de columnas y se limita el **trabajo en curso** (*WIP*, *work in progress*) para que nada se quede a medias.
@@ -110,6 +112,8 @@ Criterios de aceptación:
 ```
 
 Kanban encaja muy bien en **equipos de operaciones**, donde el trabajo llega de forma imprevisible (incidencias, peticiones). Muchos equipos combinan ambos (*Scrumban*).
+
+{{< ilustra id="ud01-kanban" alt="Tablero Kanban con tres columnas: por hacer, en curso y hecho. En curso tiene un límite de dos tarjetas y ya está lleno: antes de empezar otra hay que terminar una." pie="El límite de «en curso» obliga a terminar antes de empezar." >}}
 
 ### 3.3 Otras prácticas ágiles
 
@@ -168,6 +172,8 @@ El programa de investigación **DORA** (*DevOps Research and Assessment*, hoy en
 
 Las dos primeras miden **velocidad** y las dos últimas **estabilidad**. La conclusión más importante de DORA es que **no hay que elegir**: los mejores equipos son a la vez los más rápidos y los más estables, porque entregan cambios pequeños y automatizados.
 
+{{< ilustra id="ud01-dora" alt="Las cuatro métricas DORA. Dos de velocidad: cada cuánto se despliega y cuánto tarda un cambio en llegar. Dos de estabilidad: qué parte de los cambios falla y cuánto se tarda en recuperar." pie="Dos miden rapidez y dos miden estabilidad: hacen falta las cuatro." >}}
+
 ## 6. Integración y despliegue continuos (CI/CD)
 
 ### 6.1 Integración continua (CI)
@@ -209,6 +215,8 @@ Un **contenedor** empaqueta la aplicación con todo lo que necesita (bibliotecas
 | Escalar es instalar otro servidor | Escalar es arrancar más réplicas |
 
 Las plataformas de ejecución (Docker Engine, Podman, Kubernetes) las estudias en [Despliegue de contenedores](https://lorenalresusta.github.io/Despliegue-Contenedores/). En este módulo preparas **todo lo que hay alrededor**: repositorio, entornos y automatización.
+
+{{< ilustra id="ud01-problema" alt="Una aplicación que funciona en el portátil de Ana, con PHP 8.4, falla en el de Luis, con PHP 7, y en el servidor, sin la biblioteca. Dentro de un contenedor viaja con todo lo que necesita y funciona igual en los tres." pie="El contenedor lleva dentro lo que la aplicación necesita." >}}
 
 ## Resumen
 
