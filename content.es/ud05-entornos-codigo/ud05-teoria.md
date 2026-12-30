@@ -38,6 +38,8 @@ Un **entorno** es un conjunto completo de recursos donde se ejecuta la aplicaci�
 
 La regla de oro es la **paridad**: revisión y producción deben ser iguales en todo salvo en **tamaño, nombre, credenciales y datos**. Esas diferencias, y solo esas, se expresan como **parámetros**.
 
+{{< ilustra id="ud05-entornos" alt="El mismo paquete pasa por tres entornos: desarrollo, donde se prueba; preproducción, una copia parecida a la real; y producción, donde están los usuarios. Solo cambia la configuración." pie="Lo que se sube es siempre lo mismo; cambia la configuración de cada entorno." >}}
+
 ## 2. Infraestructura como código
 
 ### 2.1 Declarativa frente a imperativa
@@ -48,6 +50,8 @@ La regla de oro es la **paridad**: revisión y producción deben ser iguales en 
 | `docker network create datos` y luego `docker run …` | «Debe existir una red `datos` y un contenedor `api` conectado a ella» |
 | Ejecutarla dos veces puede fallar o duplicar | Ejecutarla dos veces no cambia nada si ya está bien (**idempotencia**) |
 | Scripts de shell | OpenTofu, Terraform, manifiestos de Kubernetes, Docker Compose |
+
+{{< ilustra id="ud05-declarativa" alt="Imperativa: una lista de órdenes, crea un servidor, crea otro, instala. Si se repite, crea de más. Declarativa: se describe el resultado, quiero 3 servidores, y la herramienta calcula lo que falta." pie="La receta frente a la foto del plato terminado." >}}
 
 ### 2.2 Herramientas
 
@@ -100,6 +104,8 @@ flowchart LR
 
 > [!WARNING]
 > **Lee siempre el plan.** Un cambio aparentemente pequeño (por ejemplo, el nombre de un volumen) puede implicar **destruir y volver a crear** el recurso, con pérdida de datos. El plan lo indica con `-/+` y el texto *forces replacement*.
+
+{{< ilustra id="ud05-tofu" alt="El ciclo de OpenTofu: se escribe el código, plan enseña qué va a cambiar sin tocar nada, una persona lo revisa y apply lo hace. El estado guarda lo que se ha creado." pie="plan enseña, apply hace. Entre los dos, se lee." >}}
 
 ### 3.3 Un ejemplo completo
 

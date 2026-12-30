@@ -96,6 +96,8 @@ Un *playbook* bien escrito es **idempotente**: la segunda ejecución da `changed
 - Si no hay más remedio que usar `command`, indica con `creates`, `changed_when` o `failed_when` cuándo cambia algo.
 - Ejecuta con `--check --diff` para ver **qué cambiaría** sin cambiarlo: es el `tofu plan` de Ansible.
 
+{{< ilustra id="ud06-idempotencia" alt="Un playbook dice que nginx tiene que estar instalado. La primera vez no está: lo instala, changed. La segunda vez ya está: no hace nada, ok. El resultado es el mismo." pie="Repetirlo no estropea nada: solo hace lo que falta." >}}
+
 ## 3. Paquetes, configuración y dependencias
 
 | Qué se gestiona | Cómo | Módulo |
@@ -210,6 +212,8 @@ predict_linear(node_filesystem_avail_bytes{mountpoint="/"}[6h], 7 * 24 * 3600) <
 ```
 
 Una regla práctica: **ningún recurso por encima del 70 % de forma sostenida**; si se supera, se amplía o se añaden réplicas antes del siguiente pico.
+
+{{< ilustra id="ud06-capacidad" alt="El uso del disco sube mes a mes. La línea de tendencia dice cuándo llegará al 80 por ciento, el umbral de aviso, y cuándo se llenará. Hay que ampliar antes del aviso." pie="La tendencia dice cuánto tiempo queda para actuar." >}}
 
 ## 7. Documentar los despliegues y las imágenes
 

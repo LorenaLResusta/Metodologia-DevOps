@@ -80,6 +80,8 @@ Un ***pull request*** (PR; en GitLab, *merge request*) propone fusionar una rama
 
 Cada persona y cada proceso tiene **solo los permisos que necesita, solo durante el tiempo que los necesita**. Si una cuenta se ve comprometida, el daño queda limitado.
 
+{{< ilustra id="ud04-minimo-privilegio" alt="Cada persona o programa con lo justo. Quien desarrolla escribe en ramas, quien revisa aprueba, y el flujo de despliegue es el único que entra en producción." pie="A producción solo entra el flujo automático." >}}
+
 ### 3.2 Organizaciones, equipos y roles en GitHub
 
 Una **organización** agrupa repositorios y personas. Los permisos se asignan mejor a **equipos** que a personas sueltas.

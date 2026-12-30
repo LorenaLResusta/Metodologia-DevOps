@@ -199,6 +199,8 @@ Una base de datos PostgreSQL para MiTienda:
 | **Serverless** | Aurora Serverless o Neon, que escalan a cero | Esquema y consultas | Por uso real |
 | **SaaS** | Una tienda en Shopify: ni siquiera ves la base de datos | Catálogo y pedidos | Cuota mensual |
 
+{{< ilustra id="ud03-servicios-nube" alt="Qué parte gestiona cada uno. En tu propio servidor lo gestionas todo. En IaaS el proveedor pone la red, los servidores y la virtualización. En PaaS, además, el sistema y el entorno. En SaaS lo pone todo y tú solo lo usas." pie="En azul, lo que gestionas tú; en naranja, lo que gestiona el proveedor." >}}
+
 ## 4. Criterios para elegir el modelo de servicio
 
 1. **¿Es una necesidad estándar?** Correo, ofimática, gestión de proyectos → **SaaS**.
